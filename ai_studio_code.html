@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Siddhi! 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@700&family=Poppins:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff007f;
+            --secondary: #8e2de2;
+            --bg: #0b0512;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: #fff;
+            overflow-x: hidden;
+            perspective: 1500px;
+        }
+
+        /* --- PAGES --- */
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        .hidden { display: none !important; }
+
+        /* --- BACKGROUND GRADIENT ANIMATION --- */
+        #page1 {
+            background: linear-gradient(135deg, #ff007f, #4a00e0, #8e2de2, #ff007f);
+            background-size: 400% 400%;
+            animation: gradientShift 12s ease infinite;
+        }
+        @keyframes gradientShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+        .main-title { font-family: 'Great Vibes', cursive; font-size: clamp(3rem, 10vw, 6rem); margin-bottom: 10px; }
+
+        /* --- 3D GIFT BOX --- */
+        .gift-container {
+            width: 200px; height: 200px; position: relative;
+            transform-style: preserve-3d; transition: transform 1s;
+            cursor: pointer; margin: 50px 0;
+        }
+        .gift-container:hover { transform: rotateY(20deg) rotateX(10deg); }
+        .gift-box {
+            position: absolute; width: 100%; height: 100%; transform-style: preserve-3d;
+        }
+        .side {
+            position: absolute; width: 200px; height: 200px;
+            background: rgba(255, 0, 127, 0.9); border: 2px solid #fff;
+            display: flex; align-items: center; justify-content: center; font-size: 40px;
+        }
+        .front  { transform: translateZ(100px); }
+        .back   { transform: rotateY(180deg) translateZ(100px); }
+        .left   { transform: rotateY(-90deg) translateZ(100px); }
+        .right  { transform: rotateY(90deg) translateZ(100px); }
+        .top    { transform: rotateX(90deg) translateZ(100px); background: #ff4081; }
+        .bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+        .gift-container.open .top { transform: rotateX(120deg) translateY(-100px); opacity: 0; transition: 0.5s; }
+        .gift-container.open .side { background: rgba(142, 45, 226, 0.8); }
+
+        /* --- GALLERY --- */
+        .photo-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px; max-width: 1100px; width: 100%; margin-top: 30px;
+        }
+        .photo-card {
+            background: #fff; padding: 10px; border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); transition: 0.4s;
+        }
+        .photo-card:hover { transform: scale(1.05) rotate(2deg); }
+        .photo-card img { width: 100%; height: 350px; object-fit: cover; border-radius: 10px; }
+        .photo-card p { color: #333; font-family: 'Dancing Script', cursive; font-size: 1.5rem; font-weight: bold; margin-top: 10px; }
+
+        /* --- 3D CAKE --- */
+        .cake { position: relative; width: 200px; height: 150px; margin-top: 50px; cursor: pointer; }
+        .layer {
+            position: absolute; width: 100%; background: #f472b6; border-radius: 50%;
+            border-bottom: 10px solid #db2777;
+        }
+        .layer-bottom { height: 100px; bottom: 0; }
+        .layer-top { height: 80px; bottom: 40px; width: 80%; left: 10%; background: #ff94b8; }
+        .candle {
+            position: absolute; width: 10px; height: 40px; background: #60a5fa;
+            top: -10px; left: 50%; transform: translateX(-50%); border-radius: 5px;
+        }
+        .flame {
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            width: 15px; height: 25px; background: orange; border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 15px orange; animation: flicker 0.2s infinite;
+        }
+        @keyframes flicker { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.2); } }
+        .cake.blown .flame { display: none; }
+
+        /* --- CONTROLS --- */
+        .btn {
+            padding: 15px 40px; border-radius: 50px; border: none; font-weight: bold;
+            cursor: pointer; transition: 0.3s; font-size: 1.1rem; margin: 10px;
+        }
+        .btn-next { background: #fff; color: var(--primary); }
+        .nav-btn { position: fixed; bottom: 20px; background: rgba(255,255,255,0.1); color: #fff; z-index: 1000; }
+        .sound-toggle { position: fixed; top: 20px; right: 20px; background: rgba(0,0,0,0.6); color: #fff; width: 50px; height: 50px; border-radius: 50%; border: 1px solid #fff; cursor: pointer; font-size: 1.2rem; z-index: 1001; }
+    </style>
+</head>
+<body>
+
+    <button class="sound-toggle" onclick="toggleMusic()">🔊</button>
+    <audio id="bgMusic" loop>
+        <!-- Replace with your local file name -->
+        <source src="theme.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- PAGE 1: THE GIFT -->
+    <div id="page1" class="page">
+        <h1 class="main-title">Happy Birthday, Siddhi!</h1>
+        <p>A special delivery for the best girl ever... 💖</p>
+        
+        <div class="gift-container" id="gift" onclick="openGift()">
+            <div class="gift-box">
+                <div class="side front">🎁</div>
+                <div class="side back"></div>
+                <div class="side left"></div>
+                <div class="side right"></div>
+                <div class="side top"></div>
+                <div class="side bottom"></div>
+            </div>
+        </div>
+        <p id="click-hint">Click the box to open it!</p>
+        <button class="btn btn-next hidden" id="toGallery" onclick="showPage(2)">See our Memories ✨</button>
+    </div>
+
+    <!-- PAGE 2: GALLERY -->
+    <div id="page2" class="page hidden" style="background: #1a082d;">
+        <h2 style="font-family: 'Pacifico'; font-size: 3rem;">Our Beautiful Journey</h2>
+        <div class="photo-grid">
+            <div class="photo-card">
+                <img src="WhatsApp Image 2026-07-01 at 12.52.02 PM.jpeg" alt="Siddhi">
+                <p>The Most Beautiful Face 💖</p>
+            </div>
+            <div class="photo-card">
+                <img src="WhatsApp Image 2026-07-01 at 12.53.25 PM (1).jpeg" alt="Siddhi">
+                <p>Absolutely Stunning ✨</p>
+            </div>
+            <div class="photo-card">
+                <img src="WhatsApp Image 2026-07-01 at 12.53.25 PM (2).jpeg" alt="Siddhi">
+                <p>That Perfect Smile 😍</p>
+            </div>
+            <div class="photo-card">
+                <img src="WhatsApp Image 2026-07-01 at 12.53.26 PM.jpeg" alt="Holding Hands">
+                <p>Holding onto Forever 🤝</p>
+            </div>
+            <div class="photo-card">
+                <img src="WhatsApp Image 2026-07-01 at 12.53.26 PM (1).jpeg" alt="Siddhi">
+                <p>My Favorite Person ❤️</p>
+            </div>
+            <div class="photo-card">
+                <img src="WhatsApp Image 2026-07-01 at 12.53.25 PM.jpeg" alt="Siddhi">
+                <p>Radiant as Always 🌹</p>
+            </div>
+        </div>
+        <button class="btn btn-next" onclick="showPage(3)">One more thing... 🎂</button>
+    </div>
+
+    <!-- PAGE 3: CAKE & WISH -->
+    <div id="page3" class="page hidden" style="background: #090212;">
+        <h2 style="font-family: 'Pacifico'; font-size: 3rem; color: #ff007f;">Make a Wish!</h2>
+        
+        <div class="cake" id="cake" onclick="blowCandle()">
+            <div class="layer layer-bottom"></div>
+            <div class="layer layer-top"></div>
+            <div class="candle"><div class="flame"></div></div>
+        </div>
+        
+        <p style="margin-top: 30px; font-size: 1.2rem;">Click the flame to blow out the candle!</p>
+
+        <div id="finalMessage" class="hidden" style="margin-top: 40px;">
+            <h3 style="font-family: 'Dancing Script'; font-size: 2.5rem;">I love you forever, Siddhi! ❤️</h3>
+            <button class="btn btn-next" onclick="alert('Proposal Accepted! 💍')">YES! 💍</button>
+            <button class="btn" id="noBtn" onmouseover="moveNo()" style="background: #ff416c;">No 😢</button>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        
+        function toggleMusic() {
+            if (music.paused) { music.play(); } 
+            else { music.pause(); }
+        }
+
+        function openGift() {
+            document.getElementById('gift').classList.add('open');
+            document.getElementById('click-hint').innerText = "Happy Birthday, My Love!";
+            document.getElementById('toGallery').classList.remove('hidden');
+            music.play();
+        }
+
+        function showPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            document.getElementById('page' + num).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function blowCandle() {
+            document.getElementById('cake').classList.add('blown');
+            document.getElementById('finalMessage').classList.remove('hidden');
+            alert("May all your wishes come true, Siddhi! ✨");
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            btn.style.position = 'absolute';
+            btn.style.left = Math.random() * 80 + 'vw';
+            btn.style.top = Math.random() * 80 + 'vh';
+            btn.innerText = "YES! ❤️";
+        }
+    </script>
+</body>
+</html>
